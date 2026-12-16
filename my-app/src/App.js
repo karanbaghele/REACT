@@ -1,6 +1,5 @@
-import logo from './logo.svg';
 import './App.css';
-import {useState, useSyncExternalStore} from "react"
+import { useState } from "react";
 
 function App() {
 
@@ -17,31 +16,30 @@ function App() {
   const [value, setValue]=useState("") 
   
 
-  function onValueChange(e) {
-    console.log(e.target.value);
-    setValue(e.target.value)
+  function onAdd(event) {
+    event.preventDefault();
+    const task = value.trim();
+    if (!task) return;
+
+    setItems(currentItems => [...currentItems, task]);
+    setValue("");
   }
-  function onAdd (){
-    console.log(value);
-    const newItems =[...items, value];
-    setItems(newItems)
-    setValue("")
-
-  }
-
-
-
 
   return (
     <div className="App">
       <header className = "app-header">
         <h1>TO DO APP</h1>
 
-        <input type= "text" placeholder="Enter the Items"
-          value={value}
-          onChange={onValueChange}
-        />
-        <button onClick= {onAdd}>ADD</button>
+        <form onSubmit={onAdd}>
+          <input
+            type="text"
+            aria-label="New task"
+            placeholder="Enter the Items"
+            value={value}
+            onChange={event => setValue(event.target.value)}
+          />
+          <button type="submit">ADD</button>
+        </form>
         <ol>
           {items.map((item, i)=>(
             <li
